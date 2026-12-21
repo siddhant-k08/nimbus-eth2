@@ -1093,7 +1093,7 @@ func checkForkConsistency(cfg: RuntimeConfig) =
      cfg.BELLATRIX_FORK_VERSION, cfg.CAPELLA_FORK_VERSION,
      cfg.DENEB_FORK_VERSION, cfg.ELECTRA_FORK_VERSION,
      cfg.FULU_FORK_VERSION, cfg.GLOAS_FORK_VERSION, cfg.PQ_FORK_VERSION,
-     cfg.HEZE_FORK_VERSION]
+     cfg.HEZE_FORK_VERSION, cfg.IZAR_FORK_VERSION]
 
   for i in 0 ..< forkVersions.len:
     for j in i+1 ..< forkVersions.len:
@@ -1116,6 +1116,10 @@ func checkForkConsistency(cfg: RuntimeConfig) =
   assertForkEpochOrder(cfg.FULU_FORK_EPOCH, cfg.GLOAS_FORK_EPOCH)
   assertForkEpochOrder(cfg.GLOAS_FORK_EPOCH, cfg.HEZE_FORK_EPOCH)
   assertForkEpochOrder(cfg.HEZE_FORK_EPOCH, cfg.PQ_FORK_EPOCH)
+  # The PQ upgrade applies the Izar upgrade first, in the same slot, so that
+  # Izar is supported only together with PQ
+  doAssert cfg.IZAR_FORK_EPOCH == cfg.PQ_FORK_EPOCH,
+    "IZAR_FORK_EPOCH must be PQ_FORK_EPOCH"
 
   doAssert isSorted(cfg.BLOB_SCHEDULE, cmp = cmpBlobParameters)
 

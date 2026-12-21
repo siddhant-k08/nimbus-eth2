@@ -376,6 +376,7 @@ RestJson.useDefaultSerializationFor(
   RestPqPtcDuty,
   RestPqValidator,
   RestPqValidatorIdentity,
+  SetSweepThresholdRequest,
   ValidatorPreregistration,
   ValidatorPreregistrationRequest,
   VoluntaryExitRequest,

@@ -125,6 +125,10 @@ type
     PQ_FORK_EPOCH*: Epoch
     HEZE_FORK_VERSION*: Version
     HEZE_FORK_EPOCH*: Epoch
+    IZAR_FORK_VERSION*: Version
+    IZAR_FORK_EPOCH*: Epoch
+      ## Izar is supported only together with PQ, at `PQ_FORK_EPOCH`: the PQ
+      ## upgrade then applies the Izar upgrade first
 
     # Time parameters
     timeParams*: TimeParams
@@ -134,7 +138,7 @@ type
     UNREGISTERED_VALIDATOR_WITHDRAWABILITY_DELAY*: uint64
       ## Temporary and only for testing: a devnet lowers it to put its
       ## validators into fewer, larger committees
-    # https://github.com/ethereum/consensus-specs/blob/eda0e51e7ff0411b57e2947a285225c4f5ad059a/specs/_features/pq/beacon-chain.md#attesting-set
+    # https://github.com/ethereum/consensus-specs/blob/9954c20cef5b2e7978788f819f6b6e1db1d53a33/specs/_features/pq/beacon-chain.md#attesting-set
     CORE_SIZE*: uint64
     ORBIT_SIZE*: uint64
     SHARD_COMMITTEE_PERIOD*: uint64
@@ -308,6 +312,9 @@ when const_preset == "mainnet":
     # Heze
     HEZE_FORK_VERSION: Version [byte 0x08, 0x00, 0x00, 0x00],
     HEZE_FORK_EPOCH: FAR_FUTURE_EPOCH,
+    # Izar
+    IZAR_FORK_VERSION: Version [byte 0x09, 0x00, 0x00, 0x00],
+    IZAR_FORK_EPOCH: FAR_FUTURE_EPOCH,
 
     # Time parameters
     # ---------------------------------------------------------------
@@ -530,6 +537,9 @@ elif const_preset == "gnosis":
     # Heze
     HEZE_FORK_VERSION: Version [byte 0x08, 0x00, 0x00, 0x64],
     HEZE_FORK_EPOCH: FAR_FUTURE_EPOCH,
+    # Izar
+    IZAR_FORK_VERSION: Version [byte 0x09, 0x00, 0x00, 0x64],
+    IZAR_FORK_EPOCH: FAR_FUTURE_EPOCH,
 
     # Time parameters
     # ---------------------------------------------------------------
@@ -746,6 +756,9 @@ elif const_preset == "minimal":
     # Heze
     HEZE_FORK_VERSION: Version [byte 0x08, 0x00, 0x00, 0x01],
     HEZE_FORK_EPOCH: Epoch(uint64.high),
+    # Izar
+    IZAR_FORK_VERSION: Version [byte 0x09, 0x00, 0x00, 0x01],
+    IZAR_FORK_EPOCH: Epoch(uint64.high),
 
     # Time parameters
     # ---------------------------------------------------------------
